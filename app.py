@@ -220,10 +220,29 @@ if submitted:
         st.markdown('<div class="shap-card">', unsafe_allow_html=True)
         st.markdown('<div class="section-heading">Why this result?</div><div class="section-description">SHAP contribution to the risk score · positive values raise risk</div>', unsafe_allow_html=True)
         st.markdown(f'<div class="factor-line">{factor_sentence}</div>', unsafe_allow_html=True)
-        st.bar_chart(
-            contributions.set_index("Input feature")["SHAP contribution to risk score"],
-            horizontal=True,
-            color="#168B8A",
+        chart_rows = []
+        chart_max = max(float(contributions["SHAP contribution to risk score"].abs().max()), 1e-9)
+        axis_x, chart_width = 260, 235
+        for index, factor in contributions.iterrows():
+            value = float(factor["SHAP contribution to risk score"])
+            bar_width = abs(value) / chart_max * chart_width
+            bar_x = axis_x if value >= 0 else axis_x - bar_width
+            bar_color = "#D97745" if value >= 0 else "#168B8A"
+            label = str(factor["Input feature"])
+            chart_rows.append(
+                f'<text x="0" y="{index * 34 + 21}" class="chart-label">{label}</text>'
+                f'<rect x="{bar_x:.1f}" y="{index * 34 + 7}" width="{bar_width:.1f}" height="18" rx="4" fill="{bar_color}" />'
+            )
+        chart_svg = (
+            '<svg viewBox="0 0 510 218" role="img" aria-label="Sorted SHAP contributions, teal lowers risk and coral raises risk">'
+            '<style>.chart-label{font:12px sans-serif;fill:#314e61}</style>'
+            '<line x1="260" y1="2" x2="260" y2="210" stroke="#8193a0" stroke-width="1" />'
+            + "".join(chart_rows)
+            + '</svg>'
+        )
+        st.markdown(
+            f'<div style="width:100%;overflow:hidden">{chart_svg}</div>',
+            unsafe_allow_html=True,
         )
         st.markdown('<div class="section-description">Positive bars raise the score; negative bars lower it. SHAP explains model behavior, not causation.</div></div>', unsafe_allow_html=True)
 
