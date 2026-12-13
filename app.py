@@ -110,7 +110,7 @@ header[data-testid="stHeader"] { background:transparent; }
 .card-title { font-family:'Manrope',sans-serif; font-weight:800; color:#17364d; font-size:20px; margin:0 0 3px 0; }
 .card-subtitle { color:#718395; font-size:13px; margin:0 0 16px 0; }
 .input-card { background:#fff; border:1px solid #dce6ec; border-radius:16px; padding:22px 24px 16px; box-shadow:0 7px 22px rgba(25,55,75,.055); }
-div[data-testid="stForm"] { border:0; padding:0; }
+div[data-testid="stForm"] { border:1px solid #dce6ec; padding:22px 24px 16px; background:#fff; border-radius:16px; box-shadow:0 7px 22px rgba(25,55,75,.055); }
 label, div[data-testid="stWidgetLabel"] p { color:#304b5e !important; font-weight:600 !important; font-size:13px !important; }
 div[data-baseweb="select"] > div, div[data-baseweb="input"] > div { border-radius:9px; background:#fbfdfe; border-color:#d6e1e8; }
 .stButton > button, div[data-testid="stFormSubmitButton"] > button { border:0; background:linear-gradient(100deg,#137c8b,#16a6a0); color:#fff; font-weight:700; border-radius:9px; padding:.62rem 1.2rem; box-shadow:0 5px 14px rgba(19,124,139,.18); }
@@ -145,7 +145,6 @@ st.markdown("""
 with st.spinner("Preparing the model on first run. This may take a few minutes..."):
     model, background = load_model_and_background()
 
-st.markdown('<div class="input-card">', unsafe_allow_html=True)
 st.markdown('<div class="card-title">Operating conditions</div><div class="card-subtitle">Enter the current machine readings. All six inputs are required.</div>', unsafe_allow_html=True)
 with st.form("prediction_form"):
     left_col, right_col = st.columns(2, gap="large")
@@ -158,7 +157,6 @@ with st.form("prediction_form"):
         rpm = st.number_input("Rotational speed (rpm)", min_value=100.0, max_value=5000.0, value=1500.0, step=1.0)
         wear = st.number_input("Tool wear (min)", min_value=0.0, max_value=500.0, value=100.0, step=1.0)
     submitted = st.form_submit_button("Run risk check  →")
-st.markdown('</div>', unsafe_allow_html=True)
 
 if submitted:
     row = pd.DataFrame([{
