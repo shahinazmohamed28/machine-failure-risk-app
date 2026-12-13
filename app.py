@@ -9,7 +9,6 @@ import numpy as np
 import pandas as pd
 import shap
 import streamlit as st
-import matplotlib.pyplot as plt
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import train_test_split
@@ -223,25 +222,12 @@ if submitted:
         st.markdown('<div class="shap-card">', unsafe_allow_html=True)
         st.markdown('<div class="section-heading">Why this result?</div><div class="section-description">SHAP contribution to the risk score · positive values raise risk</div>', unsafe_allow_html=True)
         st.markdown(f'<div class="factor-line">{factor_sentence}</div>', unsafe_allow_html=True)
-        fig, ax = plt.subplots(figsize=(8.4, 3.4))
-        fig.patch.set_facecolor("#ffffff")
-        ax.set_facecolor("#ffffff")
-        colors = ["#D97745" if v >= 0 else "#168B8A" for v in contributions["SHAP contribution to risk score"]]
-        ax.barh(contributions["Input feature"], contributions["SHAP contribution to risk score"], color=colors, height=0.58)
-        ax.axvline(0, color="#8193a0", linewidth=0.9)
-        ax.invert_yaxis()
-        ax.grid(axis="x", color="#e8eef2", linewidth=0.8)
-        ax.set_axisbelow(True)
-        ax.tick_params(axis="y", labelsize=10, colors="#314e61", length=0, pad=9)
-        ax.tick_params(axis="x", labelsize=9, colors="#748694", length=0, pad=6)
-        for spine in ax.spines.values():
-            spine.set_visible(False)
-        ax.set_xlabel("Effect on model risk score", fontsize=9, color="#748694", labelpad=8)
-        ax.margins(y=0.12)
-        fig.tight_layout(pad=0.7)
-        st.pyplot(fig, use_container_width=True)
-        plt.close(fig)
-        st.markdown('<div class="section-description">Teal lowers the score · coral raises it. SHAP explains model behavior, not causation.</div></div>', unsafe_allow_html=True)
+        st.bar_chart(
+            contributions.set_index("Input feature")["SHAP contribution to risk score"],
+            horizontal=True,
+            color="#168B8A",
+        )
+        st.markdown('<div class="section-description">Positive bars raise the score; negative bars lower it. SHAP explains model behavior, not causation.</div></div>', unsafe_allow_html=True)
 
 with st.expander("About the model and data"):
     st.write(
