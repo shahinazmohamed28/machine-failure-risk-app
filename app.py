@@ -256,4 +256,3 @@ with st.expander("About the model and data"):
         "[UCI dataset record](https://archive.ics.uci.edu/dataset/601/"
         "ai4i+2020+predictive+maintenance+dataset)"
     )
-st.markdown('<div class="caveat">Research demo only · Uses the synthetic UCI AI4I 2020 dataset. Not validated for real factory safety or maintenance decisions.</div>', unsafe_allow_html=True)
