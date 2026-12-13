@@ -217,12 +217,11 @@ if submitted:
         </div>
         """, unsafe_allow_html=True)
     with result_right:
-        st.markdown('<div class="shap-card">', unsafe_allow_html=True)
         st.markdown('<div class="section-heading">Why this result?</div><div class="section-description">SHAP contribution to the risk score · positive values raise risk</div>', unsafe_allow_html=True)
         st.markdown(f'<div class="factor-line">{factor_sentence}</div>', unsafe_allow_html=True)
         chart_rows = []
         chart_max = max(float(contributions["SHAP contribution to risk score"].abs().max()), 1e-9)
-        axis_x, chart_width = 260, 235
+        label_width, axis_x, chart_width = 190, 320, 180
         for index, factor in contributions.iterrows():
             value = float(factor["SHAP contribution to risk score"])
             bar_width = abs(value) / chart_max * chart_width
@@ -236,7 +235,7 @@ if submitted:
         chart_svg = (
             '<svg viewBox="0 0 510 218" role="img" aria-label="Sorted SHAP contributions, teal lowers risk and coral raises risk">'
             '<style>.chart-label{font:12px sans-serif;fill:#314e61}</style>'
-            '<line x1="260" y1="2" x2="260" y2="210" stroke="#8193a0" stroke-width="1" />'
+            '<line x1="320" y1="2" x2="320" y2="210" stroke="#8193a0" stroke-width="1" />'
             + "".join(chart_rows)
             + '</svg>'
         )
@@ -244,7 +243,7 @@ if submitted:
             f'<div style="width:100%;overflow:hidden">{chart_svg}</div>',
             unsafe_allow_html=True,
         )
-        st.markdown('<div class="section-description">Positive bars raise the score; negative bars lower it. SHAP explains model behavior, not causation.</div></div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-description">Positive bars raise the score; negative bars lower it. SHAP explains model behavior, not causation.</div>', unsafe_allow_html=True)
 
 with st.expander("About the model and data"):
     st.write(
